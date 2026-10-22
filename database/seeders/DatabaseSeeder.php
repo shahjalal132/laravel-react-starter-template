@@ -19,15 +19,16 @@ class DatabaseSeeder extends Seeder
         // Seed roles and permissions
         $this->call(RolePermissionSeeder::class);
 
-        // User::factory(10)->create();
+        $admin = User::where('email', 'admin@mail.com')->first();
 
-        $admin = User::factory()->create([
-            'name' => 'Admin',
-            'email' => 'admin@mail.com',
-            'password' => Hash::make('12345678'),
-        ]);
+        if (! $admin) {
+            $admin = User::factory()->create([
+                'name' => 'Admin',
+                'email' => 'admin@mail.com',
+                'password' => Hash::make('12345678'),
+            ]);
+        }
 
-        // Assign admin role to the admin user
         $admin->assignRole('admin');
     }
 }
