@@ -4,6 +4,7 @@ namespace Tests\Feature\Admin;
 
 use App\Models\Setting;
 use App\Models\User;
+use Spatie\Permission\Models\Permission;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -18,6 +19,9 @@ class SettingsTest extends TestCase
     {
         parent::setUp();
         $this->admin = User::factory()->create();
+        Permission::findOrCreate('view-settings', 'web');
+        Permission::findOrCreate('edit-settings', 'web');
+        $this->admin->givePermissionTo(['view-settings', 'edit-settings']);
     }
 
     public function test_settings_page_is_accessible(): void

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+    --font-sans: Figtree, "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
     --color-neon-blue: #00f3ff;
     --color-neon-purple: #bc13fe;
     --color-neon-pink: #ff00ff;
@@ -11,8 +12,8 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
-@source '../**/*.js';
-@source '../**/*.jsx';
+@source '../**/*.ts';
+@source '../**/*.tsx';
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {

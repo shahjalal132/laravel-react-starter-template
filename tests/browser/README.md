@@ -4,10 +4,7 @@
 Automated browser test for the language switcher functionality using Puppeteer.
 
 ## Prerequisites
-1. **Install Puppeteer** (if not already installed):
-   ```bash
-   npm install --save-dev puppeteer
-   ```
+1. **Install project dependencies** with `npm ci`.
 
 2. **Start the development server**:
    ```bash
@@ -18,20 +15,12 @@ Automated browser test for the language switcher functionality using Puppeteer.
    npm run dev
    ```
 
-3. **Ensure test user exists**:
-   - Email: `admin@example.com`
-   - Password: `password`
-   
-   If not, create one using:
-   ```bash
-   php artisan tinker
-   User::factory()->create(['email' => 'admin@example.com', 'password' => bcrypt('password')]);
-   ```
+3. **Create a disposable test user** with the `edit-settings` permission. Supply that user's credentials through environment variables. Use a disposable database for browser testing.
 
 ## Running the Test
 
 ```bash
-node tests/browser/language-switcher-test.cjs
+TEST_EMAIL=test@example.com TEST_PASSWORD=your-test-password npm run test:browser
 ```
 
 ## What the Test Does
@@ -59,10 +48,12 @@ All screenshots are saved to `tests/browser/screenshots/` directory:
 
 ## Configuration
 
-Edit the test file to change:
-- `APP_URL` - Default: `http://localhost:8000`
-- `TEST_EMAIL` - Default: `admin@example.com`
-- `TEST_PASSWORD` - Default: `password`
+Set environment variables to change:
+- `APP_URL` - Default: `http://127.0.0.1:8000`
+- `TEST_EMAIL` - email of a disposable test user (required)
+- `TEST_PASSWORD` - password of that user (required)
+- `SCREENSHOTS_DIR` - screenshot output directory (defaults to `tests/browser/screenshots`)
+- `PUPPETEER_EXECUTABLE_PATH` - optional Chromium path
 
 ## Troubleshooting
 
@@ -75,6 +66,6 @@ Edit the test file to change:
 - Check that `LanguageSelector` component is rendered in the layout
 
 **UI doesn't update:**
-- Verify the validation fix is applied to `SettingsUpdateRequest.php`
+- Verify the test user has the `edit-settings` permission
 - Check browser console for JavaScript errors
 - Ensure i18n is properly configured

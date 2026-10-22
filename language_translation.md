@@ -105,7 +105,7 @@ Create `resources/js/i18n.js`:
 - Load translation namespaces
 
 #### 4.4 App Integration
-Update `resources/js/app.jsx`:
+Update `resources/js/app.tsx`:
 - Import and initialize i18n
 - Wrap app with `I18nextProvider`
 
@@ -114,20 +114,20 @@ Update `resources/js/app.jsx`:
 ### Phase 3: Component Updates
 
 #### 5.1 Language Switcher Component
-Create `LanguageSelector.jsx`:
+Create `LanguageSelector.tsx`:
 - Dropdown/toggle for language selection
 - Display current language
 - Update user preference on change
 - Trigger page reload or re-render
 
 #### 5.2 Settings Page Enhancement
-Update `Settings.jsx`:
+Update `Settings.tsx`:
 - Add "Language Preference" section
 - Radio buttons or dropdown for language selection
 - Save preference to backend
 
 #### 5.3 Layout Components
-Update `AuthenticatedLayout.jsx`:
+Update `AuthenticatedLayout.tsx`:
 - Add language switcher to header/navigation
 - Pass current locale from Inertia props
 
@@ -337,7 +337,7 @@ For dynamic content (e.g., expense categories, descriptions):
 ### New Files
 - `app/Http/Middleware/SetLocale.php`
 - `resources/js/i18n.js`
-- `resources/js/Components/LanguageSelector.jsx`
+- `resources/js/Components/LanguageSelector.tsx`
 - `resources/js/locales/en/*.json`
 - `resources/js/locales/bn/*.json`
 - `lang/en/*.php`
@@ -347,9 +347,9 @@ For dynamic content (e.g., expense categories, descriptions):
 ### Modified Files
 - `app/Http/Kernel.php` (register middleware)
 - `app/Http/Middleware/HandleInertiaRequests.php` (share locale)
-- `resources/js/app.jsx` (i18n initialization)
-- `resources/js/Pages/Admin/Settings.jsx` (add language settings)
-- `resources/js/Layouts/AuthenticatedLayout.jsx` (language switcher)
+- `resources/js/app.tsx` (i18n initialization)
+- `resources/js/Pages/Admin/Settings.tsx` (add language settings)
+- `resources/js/Layouts/AuthenticatedLayout.tsx` (language switcher)
 - All React components (replace hardcoded strings)
 - All Laravel controllers (use translation helpers)
 
@@ -405,7 +405,7 @@ export default i18n;
 
 ### Language Switcher Component
 ```jsx
-// resources/js/Components/LanguageSelector.jsx
+// resources/js/Components/LanguageSelector.tsx
 import { useTranslation } from 'react-i18next';
 import { router } from '@inertiajs/react';
 
