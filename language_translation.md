@@ -75,7 +75,7 @@ Update `SettingsController` to:
 
 #### 4.1 Install Dependencies
 ```bash
-npm install i18next react-i18next i18next-http-backend i18next-browser-languagedetector
+pnpm add i18next react-i18next i18next-http-backend i18next-browser-languagedetector
 ```
 
 #### 4.2 Translation Files Structure

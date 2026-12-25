@@ -1,0 +1,7 @@
+# pnpm settings for this project (pnpm 11 reads them from this file).
+# Dependency install scripts are blocked unless listed here.
+allowBuilds:
+  # Verifies and links the native binary used by Vite/tsx.
+  esbuild: true
+  # Downloads the Chrome build used by `pnpm test:browser`.
+  puppeteer: true

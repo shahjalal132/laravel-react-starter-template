@@ -1,6 +1,7 @@
 {
     "private": true,
     "type": "module",
+    "packageManager": "pnpm@11.20.0",
     "scripts": {
         "build": "vite build",
         "dev": "vite",
@@ -8,29 +9,29 @@
         "test:browser": "tsx tests/browser/language-switcher-test.ts"
     },
     "devDependencies": {
-        "@tailwindcss/vite": "^4.3.3",
-        "@types/node": "^26.6.5",
-        "@types/react": "^19.3.0",
+        "@tailwindcss/vite": "^4.3.5",
+        "@types/node": "^26.6.12",
+        "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
-        "@vitejs/plugin-react": "^6.1.2",
-        "concurrently": "^10.0.6",
-        "laravel-vite-plugin": "^3.2.0",
-        "puppeteer": "^25.16.0",
-        "tailwindcss": "^4.3.3",
-        "tsx": "^4.23.15",
-        "typescript": "^7.0.2",
-        "vite": "^8.3.5"
+        "@vitejs/plugin-react": "^6.4.0",
+        "concurrently": "^10.1.0",
+        "laravel-vite-plugin": "^3.2.2",
+        "puppeteer": "^25.19.0",
+        "tailwindcss": "^4.3.5",
+        "tsx": "^4.23.16",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.6"
     },
     "dependencies": {
         "@headlessui/react": "^2.2.10",
-        "@inertiajs/react": "^3.9.1",
-        "axios": "^1.20.0",
-        "i18next": "^26.5.5",
-        "i18next-browser-languagedetector": "^8.2.1",
-        "lucide-react": "^1.61.0",
+        "@inertiajs/react": "^3.12.0",
+        "axios": "^1.23.0",
+        "i18next": "^26.7.2",
+        "i18next-browser-languagedetector": "^8.3.2",
+        "lucide-react": "^1.96.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "react-hot-toast": "^2.6.1",
-        "react-i18next": "^17.1.2"
+        "react-i18next": "^17.1.13"
     }
 }
