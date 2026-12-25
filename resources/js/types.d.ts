@@ -9,6 +9,7 @@ declare global {
                 email: string;
                 roles: string[];
                 permissions: string[];
+                can_access_admin: boolean;
                 [key: string]: any;
             };
         };

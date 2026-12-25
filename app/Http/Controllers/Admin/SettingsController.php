@@ -23,7 +23,18 @@ class SettingsController extends Controller
         $settings = [];
 
         foreach ($groups as $group) {
-            $settings[$group] = Setting::getGroup($group)->toArray();
+            $values = Setting::getGroup($group)->toArray();
+
+            // Never send stored credentials to the browser. The form only
+            // learns whether a value is saved; a blank field keeps it.
+            foreach (Setting::SECRET_KEYS as $secretKey) {
+                if (array_key_exists($secretKey, $values)) {
+                    $values[$secretKey.'_is_set'] = filled($values[$secretKey]);
+                    $values[$secretKey] = '';
+                }
+            }
+
+            $settings[$group] = $values;
         }
 
         return Inertia::render('Admin/Settings', [
@@ -63,7 +74,8 @@ class SettingsController extends Controller
         $settingMappings = $this->getSettingMappings($group);
 
         foreach ($settingMappings as $formKey => $config) {
-            if (isset($data[$formKey])) {
+            // Blank secret fields mean "keep the saved value".
+            if (isset($data[$formKey]) && ! (Setting::isSecret($config['key']) && $data[$formKey] === '')) {
                 $value = $data[$formKey];
                 $type = $config['type'] ?? 'string';
                 
@@ -97,12 +109,12 @@ class SettingsController extends Controller
                 'currency' => ['key' => 'currency', 'type' => 'string'],
                 'currency_symbol' => ['key' => 'currency_symbol', 'type' => 'string'],
                 'stripe_public_key' => ['key' => 'stripe_public_key', 'type' => 'string'],
-                'stripe_secret_key' => ['key' => 'stripe_secret_key', 'type' => 'string'],
-                'stripe_webhook_secret' => ['key' => 'stripe_webhook_secret', 'type' => 'string'],
+                'stripe_secret_key' => ['key' => 'stripe_secret_key', 'type' => 'encrypted'],
+                'stripe_webhook_secret' => ['key' => 'stripe_webhook_secret', 'type' => 'encrypted'],
                 'paypal_client_id' => ['key' => 'paypal_client_id', 'type' => 'string'],
-                'paypal_secret' => ['key' => 'paypal_secret', 'type' => 'string'],
+                'paypal_secret' => ['key' => 'paypal_secret', 'type' => 'encrypted'],
                 'sslcommerz_store_id' => ['key' => 'sslcommerz_store_id', 'type' => 'string'],
-                'sslcommerz_store_password' => ['key' => 'sslcommerz_store_password', 'type' => 'string'],
+                'sslcommerz_store_password' => ['key' => 'sslcommerz_store_password', 'type' => 'encrypted'],
                 'payment_mode' => ['key' => 'payment_mode', 'type' => 'string'],
             ],
             'seo' => [
@@ -116,7 +128,7 @@ class SettingsController extends Controller
                 'smtp_host' => ['key' => 'smtp_host', 'type' => 'string'],
                 'smtp_port' => ['key' => 'smtp_port', 'type' => 'number'],
                 'smtp_username' => ['key' => 'smtp_username', 'type' => 'string'],
-                'smtp_password' => ['key' => 'smtp_password', 'type' => 'string'],
+                'smtp_password' => ['key' => 'smtp_password', 'type' => 'encrypted'],
                 'smtp_encryption' => ['key' => 'smtp_encryption', 'type' => 'string'],
                 'smtp_from_address' => ['key' => 'smtp_from_address', 'type' => 'string'],
                 'smtp_from_name' => ['key' => 'smtp_from_name', 'type' => 'string'],

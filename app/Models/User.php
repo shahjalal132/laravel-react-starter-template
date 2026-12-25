@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Support\Collection;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable, HasRoles;
@@ -50,6 +51,77 @@ class User extends Authenticatable
             'suspended_at' => 'datetime',
             'suspended_until' => 'datetime',
         ];
+    }
+
+    /**
+     * Name of the role that holds every permission and can never be removed
+     * from the last user who has it.
+     */
+    public const ADMIN_ROLE = 'admin';
+
+    public function isAdmin(): bool
+    {
+        return $this->hasRole(self::ADMIN_ROLE);
+    }
+
+    /**
+     * Whether the user may open the admin panel at all.
+     */
+    public function canAccessAdmin(): bool
+    {
+        return $this->isAdmin() || $this->getAllPermissions()->isNotEmpty();
+    }
+
+    /**
+     * Route name a user lands on after login, registration or verification.
+     */
+    public function homeRoute(): string
+    {
+        return $this->canAccessAdmin() ? 'admin.dashboard' : 'dashboard';
+    }
+
+    /**
+     * Whether this user may hand out every one of the given permission names.
+     * Admins may grant anything; everyone else only what they already hold.
+     *
+     * @param  iterable<string>  $permissionNames
+     */
+    public function canGrantPermissions(iterable $permissionNames): bool
+    {
+        if ($this->isAdmin()) {
+            return true;
+        }
+
+        $own = $this->getAllPermissions()->pluck('name');
+
+        return Collection::make($permissionNames)->diff($own)->isEmpty();
+    }
+
+    /**
+     * Whether this user may manage (edit, delete, suspend) the target user:
+     * never an admin unless you are one, and never someone holding a
+     * permission you lack.
+     */
+    public function canManageUser(User $target): bool
+    {
+        if ($this->isAdmin()) {
+            return true;
+        }
+
+        if ($target->isAdmin()) {
+            return false;
+        }
+
+        return $this->canGrantPermissions($target->getAllPermissions()->pluck('name'));
+    }
+
+    /**
+     * Whether this user is the only remaining admin.
+     */
+    public function isLastAdmin(): bool
+    {
+        return $this->isAdmin()
+            && static::role(self::ADMIN_ROLE)->whereKeyNot($this->getKey())->doesntExist();
     }
 
     /**

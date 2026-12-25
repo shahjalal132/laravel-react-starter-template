@@ -46,7 +46,7 @@ class AuthenticatedSessionController extends Controller
                 ->with('suspension_reason', $user->suspension_reason);
         }
 
-        return redirect()->intended(route('admin.dashboard', absolute: false));
+        return redirect()->intended(route($request->user()->homeRoute(), absolute: false));
     }
 
     /**

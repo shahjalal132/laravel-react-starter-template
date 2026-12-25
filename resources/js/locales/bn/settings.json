@@ -10,6 +10,7 @@
   "pageTitle": "অ্যাপ্লিকেশন সেটিংস",
   "headTitle": "সেটিংস",
   "saveChanges": "পরিবর্তন সংরক্ষণ করুন",
+  "secretSaved": "সংরক্ষিত। বর্তমান মান রাখতে ফাঁকা রাখুন।",
   "settingsUpdatedSuccess": "সেটিংস সফলভাবে আপডেট করা হয়েছে",
   "settingsUpdateFailed": "সেটিংস আপডেট করতে ব্যর্থ",
   "selectCategory": "সেটিংস কনফিগার করতে একটি বিভাগ নির্বাচন করুন",

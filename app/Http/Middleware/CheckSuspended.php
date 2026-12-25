@@ -18,7 +18,10 @@ class CheckSuspended
         if ($request->user() && $request->user()->isSuspended()) {
             $user = $request->user();
             $suspensionReason = $user->suspension_reason;
-            auth()->logout();
+            auth()->guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
             
             return redirect()->route('login')
                 ->with('error', 'Your account has been suspended.')

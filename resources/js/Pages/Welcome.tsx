@@ -72,7 +72,7 @@ export default function Welcome({ auth }: any) {
                     <div className="mt-12 flex flex-wrap items-center justify-center gap-6 animate-fade-in-up delay-300">
                         {isLoggedIn ? (
                             <Link
-                                href="/admin/dashboard"
+                                href={auth?.user?.can_access_admin ? '/admin/dashboard' : '/dashboard'}
                                 className="group relative px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white rounded-full font-semibold text-lg transition-all duration-300 shadow-[0_0_20px_rgba(37,99,235,0.5)] hover:shadow-[0_0_30px_rgba(37,99,235,0.7)] hover:-translate-y-1"
                             >
                                 <span className="relative z-10">{t('buttons.dashboard')}</span>

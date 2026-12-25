@@ -83,6 +83,17 @@ class PermissionController extends Controller
     public function update(PermissionUpdateRequest $request, Permission $permission): RedirectResponse
     {
         abort_unless($request->user()->can('edit-permissions'), 403);
+
+        // Renaming a permission that is already held by a role or user changes
+        // what those holders can do (e.g. renaming "view-users" to
+        // "edit-settings"), so only admins may do that.
+        $inUse = $permission->roles()->exists() || $permission->users()->exists();
+
+        if ($inUse && $request->name !== $permission->name && ! $request->user()->isAdmin()) {
+            return redirect()->back()
+                ->with('error', 'Only admins can rename a permission that is assigned to roles or users.');
+        }
+
         $permission->update(['name' => $request->name]);
 
         return redirect()->route('admin.administration.permissions.index')

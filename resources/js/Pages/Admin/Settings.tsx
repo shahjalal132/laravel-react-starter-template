@@ -93,6 +93,11 @@ export default function Settings({ settings: initialSettings = {}, flash }: any)
         };
     };
 
+    // Saved secrets are never sent to the browser; the server only says
+    // whether one exists. A blank field keeps the saved value.
+    const secretPlaceholder = (group: string, key: string, fallback: string): string =>
+        settings[group]?.[`${key}_is_set`] ? t('secretSaved') : t(fallback);
+
     const { data, setData, post, processing, errors, reset } = useForm(initializeFormData());
 
     // Update form data when tab changes
@@ -445,7 +450,7 @@ export default function Settings({ settings: initialSettings = {}, flash }: any)
                                     type="password"
                                     value={data.stripe_secret_key}
                                     onChange={(e: any) => setData('stripe_secret_key', e.target.value)}
-                                    placeholder={t('payment.stripeSecretKeyPlaceholder')}
+                                    placeholder={secretPlaceholder('payment', 'stripe_secret_key', 'payment.stripeSecretKeyPlaceholder')}
                                 />
                                 <InputError message={errors.stripe_secret_key} />
                             </div>
@@ -457,7 +462,7 @@ export default function Settings({ settings: initialSettings = {}, flash }: any)
                                     type="password"
                                     value={data.stripe_webhook_secret}
                                     onChange={(e: any) => setData('stripe_webhook_secret', e.target.value)}
-                                    placeholder={t('payment.stripeWebhookSecretPlaceholder')}
+                                    placeholder={secretPlaceholder('payment', 'stripe_webhook_secret', 'payment.stripeWebhookSecretPlaceholder')}
                                 />
                                 <InputError message={errors.stripe_webhook_secret} />
                             </div>
@@ -484,7 +489,7 @@ export default function Settings({ settings: initialSettings = {}, flash }: any)
                                     type="password"
                                     value={data.paypal_secret}
                                     onChange={(e: any) => setData('paypal_secret', e.target.value)}
-                                    placeholder={t('payment.paypalSecretPlaceholder')}
+                                    placeholder={secretPlaceholder('payment', 'paypal_secret', 'payment.paypalSecretPlaceholder')}
                                 />
                                 <InputError message={errors.paypal_secret} />
                             </div>
@@ -511,7 +516,7 @@ export default function Settings({ settings: initialSettings = {}, flash }: any)
                                     type="password"
                                     value={data.sslcommerz_store_password}
                                     onChange={(e: any) => setData('sslcommerz_store_password', e.target.value)}
-                                    placeholder={t('payment.sslcommerzStorePasswordPlaceholder')}
+                                    placeholder={secretPlaceholder('payment', 'sslcommerz_store_password', 'payment.sslcommerzStorePasswordPlaceholder')}
                                 />
                                 <InputError message={errors.sslcommerz_store_password} />
                             </div>
@@ -690,7 +695,7 @@ export default function Settings({ settings: initialSettings = {}, flash }: any)
                                 value={data.smtp_password}
                                 onChange={(e: any) => setData('smtp_password', e.target.value)}
                                 className="pr-10"
-                                placeholder={t('smtp.smtpPasswordPlaceholder')}
+                                placeholder={secretPlaceholder('smtp', 'smtp_password', 'smtp.smtpPasswordPlaceholder')}
                             />
                             <button
                                 type="button"

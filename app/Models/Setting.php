@@ -2,10 +2,31 @@
 
 namespace App\Models;
 
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Crypt;
 
 class Setting extends Model
 {
+    /**
+     * Settings that hold credentials. They are stored encrypted and are
+     * never sent back to the browser.
+     *
+     * @var list<string>
+     */
+    public const SECRET_KEYS = [
+        'stripe_secret_key',
+        'stripe_webhook_secret',
+        'paypal_secret',
+        'sslcommerz_store_password',
+        'smtp_password',
+    ];
+
+    public static function isSecret(string $key): bool
+    {
+        return in_array($key, self::SECRET_KEYS, true);
+    }
+
     /**
      * The attributes that are mass assignable.
      *
@@ -50,7 +71,7 @@ class Setting extends Model
         return static::updateOrCreate(
             ['key' => $key],
             [
-                'value' => is_array($value) ? json_encode($value) : $value,
+                'value' => static::prepareValue($value, $type),
                 'group' => $group,
                 'type' => $type,
             ]
@@ -71,6 +92,24 @@ class Setting extends Model
     }
 
     /**
+     * Turn a value into what is stored in the database.
+     *
+     * @param mixed $value
+     */
+    protected static function prepareValue($value, string $type): ?string
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        if (is_array($value)) {
+            $value = json_encode($value);
+        }
+
+        return $type === 'encrypted' ? Crypt::encryptString((string) $value) : (string) $value;
+    }
+
+    /**
      * Cast value based on type.
      *
      * @param mixed $value
@@ -88,7 +127,21 @@ class Setting extends Model
             'number', 'integer' => (int) $value,
             'float' => (float) $value,
             'json' => json_decode($value, true),
+            'encrypted' => static::decryptValue($value),
             default => $value,
         };
+    }
+
+    /**
+     * Decrypt a stored secret. Rows saved before encryption was added are
+     * still plain text, so fall back to the raw value.
+     */
+    protected static function decryptValue(string $value): string
+    {
+        try {
+            return Crypt::decryptString($value);
+        } catch (DecryptException) {
+            return $value;
+        }
     }
 }
