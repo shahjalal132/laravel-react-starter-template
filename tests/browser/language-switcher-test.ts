@@ -9,11 +9,11 @@
  * 5. Backend database is updated with the language preference
  * 
  * Prerequisites:
- * - Application must be running (npm run dev)
+ * - Application must be running (pnpm run dev)
  * - Database must be seeded with test user
- * - Puppeteer must be installed: npm install puppeteer
+ * - Puppeteer must be installed: pnpm add -D puppeteer
  * 
- * Usage: TEST_EMAIL=... TEST_PASSWORD=... npm run test:browser
+ * Usage: TEST_EMAIL=... TEST_PASSWORD=... pnpm run test:browser
  */
 
 import puppeteer, { type Page } from 'puppeteer';

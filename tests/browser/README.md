@@ -4,7 +4,7 @@
 Automated browser test for the language switcher functionality using Puppeteer.
 
 ## Prerequisites
-1. **Install project dependencies** with `npm ci`.
+1. **Install project dependencies** with `pnpm install --frozen-lockfile`.
 
 2. **Start the development server**:
    ```bash
@@ -12,7 +12,7 @@ Automated browser test for the language switcher functionality using Puppeteer.
    php artisan serve
    
    # Terminal 2: Start Vite
-   npm run dev
+   pnpm run dev
    ```
 
 3. **Create a disposable test user** with the `edit-settings` permission. Supply that user's credentials through environment variables. Use a disposable database for browser testing.
@@ -20,7 +20,7 @@ Automated browser test for the language switcher functionality using Puppeteer.
 ## Running the Test
 
 ```bash
-TEST_EMAIL=test@example.com TEST_PASSWORD=your-test-password npm run test:browser
+TEST_EMAIL=test@example.com TEST_PASSWORD=your-test-password pnpm run test:browser
 ```
 
 ## What the Test Does

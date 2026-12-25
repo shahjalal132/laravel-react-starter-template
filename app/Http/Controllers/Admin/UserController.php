@@ -78,6 +78,8 @@ class UserController extends Controller
     public function store(UserStoreRequest $request): RedirectResponse
     {
         abort_unless($request->user()->can('create-users'), 403);
+        $this->authorizeRoleAssignment($request->user(), $request->input('roles', []));
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -106,6 +108,7 @@ class UserController extends Controller
     public function edit(User $user): Response
     {
         abort_unless(auth()->user()->can('edit-users'), 403);
+        abort_unless(auth()->user()->canManageUser($user), 403);
         $user->load('roles');
         $roles = Role::all();
 
@@ -121,6 +124,21 @@ class UserController extends Controller
     public function update(UserUpdateRequest $request, User $user): RedirectResponse
     {
         abort_unless($request->user()->can('edit-users'), 403);
+        abort_unless($request->user()->canManageUser($user), 403);
+
+        if ($request->has('roles')) {
+            $this->authorizeRoleAssignment($request->user(), $request->input('roles', []));
+
+            $keepsAdmin = Role::whereIn('id', $request->input('roles', []))
+                ->where('name', User::ADMIN_ROLE)
+                ->exists();
+
+            if ($user->isLastAdmin() && ! $keepsAdmin) {
+                return redirect()->back()
+                    ->with('error', 'You cannot remove the admin role from the last admin.');
+            }
+        }
+
         $data = [
             'name' => $request->name,
             'email' => $request->email,
@@ -146,6 +164,18 @@ class UserController extends Controller
     public function destroy(User $user): RedirectResponse
     {
         abort_unless(auth()->user()->can('delete-users'), 403);
+        abort_unless(auth()->user()->canManageUser($user), 403);
+
+        if ($user->is(auth()->user())) {
+            return redirect()->back()
+                ->with('error', 'You cannot delete your own account from here.');
+        }
+
+        if ($user->isLastAdmin()) {
+            return redirect()->back()
+                ->with('error', 'You cannot delete the last admin.');
+        }
+
         $user->delete();
 
         return redirect()->route('admin.administration.users.index')
@@ -158,6 +188,18 @@ class UserController extends Controller
     public function suspend(SuspendUserRequest $request, User $user): RedirectResponse
     {
         abort_unless($request->user()->can('suspend-users'), 403);
+        abort_unless($request->user()->canManageUser($user), 403);
+
+        if ($user->is($request->user())) {
+            return redirect()->back()
+                ->with('error', 'You cannot suspend your own account.');
+        }
+
+        if ($user->isLastAdmin()) {
+            return redirect()->back()
+                ->with('error', 'You cannot suspend the last admin.');
+        }
+
         $user->suspend($request->suspended_until, $request->suspension_reason);
 
         return redirect()->back()
@@ -170,9 +212,31 @@ class UserController extends Controller
     public function unsuspend(User $user): RedirectResponse
     {
         abort_unless(auth()->user()->can('suspend-users'), 403);
+        abort_unless(auth()->user()->canManageUser($user), 403);
         $user->unsuspend();
 
         return redirect()->back()
             ->with('success', 'User unsuspended successfully.');
+    }
+
+    /**
+     * Stop a user from handing out roles that carry more power than they hold,
+     * such as giving themselves the admin role.
+     *
+     * @param  array<int, int|string>  $roleIds
+     */
+    private function authorizeRoleAssignment(User $actor, array $roleIds): void
+    {
+        if ($actor->isAdmin() || $roleIds === []) {
+            return;
+        }
+
+        $roles = Role::with('permissions')->whereIn('id', $roleIds)->get();
+
+        abort_if($roles->contains('name', User::ADMIN_ROLE), 403, 'Only admins can assign the admin role.');
+
+        $permissionNames = $roles->flatMap(fn (Role $role) => $role->permissions->pluck('name'))->unique();
+
+        abort_unless($actor->canGrantPermissions($permissionNames), 403, 'You cannot assign a role with permissions you do not have.');
     }
 }

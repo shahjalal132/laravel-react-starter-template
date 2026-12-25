@@ -138,7 +138,7 @@ export default function AuthenticatedLayout({ header, children }: any) {
             label: 'dashboard',
             icon: LayoutDashboard,
             hasSubmenu: false,
-            route: 'admin.dashboard',
+            route: user?.can_access_admin ? 'admin.dashboard' : 'dashboard',
         },
         {
             id: 'administration',

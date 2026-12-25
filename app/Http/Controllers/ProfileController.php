@@ -51,6 +51,11 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        if ($user->isLastAdmin()) {
+            return Redirect::route('profile.edit')
+                ->with('error', 'You are the last admin. Make someone else an admin before deleting your account.');
+        }
+
         Auth::logout();
 
         $user->delete();

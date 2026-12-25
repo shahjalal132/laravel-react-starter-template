@@ -10,6 +10,7 @@
   "pageTitle": "Application Settings",
   "headTitle": "Settings",
   "saveChanges": "Save Changes",
+  "secretSaved": "Saved. Leave blank to keep the current value.",
   "settingsUpdatedSuccess": "Settings updated successfully",
   "settingsUpdateFailed": "Failed to update settings",
   "selectCategory": "Select a category to configure settings.",

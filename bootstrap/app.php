@@ -18,10 +18,14 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\SetLocale::class,
             \App\Http\Middleware\HandleInertiaRequests::class,
+            // Log suspended users out on every web request, not only on
+            // admin routes, so an open session cannot keep using /profile.
+            \App\Http\Middleware\CheckSuspended::class,
         ]);
 
         $middleware->alias([
             'suspended' => \App\Http\Middleware\CheckSuspended::class,
+            'admin.access' => \App\Http\Middleware\EnsureCanAccessAdmin::class,
             'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
             'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,

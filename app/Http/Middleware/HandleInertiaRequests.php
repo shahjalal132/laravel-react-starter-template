@@ -38,6 +38,7 @@ class HandleInertiaRequests extends Middleware
                     ...$user->toArray(),
                     'roles' => $user->roles->pluck('name')->toArray(),
                     'permissions' => $user->getAllPermissions()->pluck('name')->toArray(),
+                    'can_access_admin' => $user->canAccessAdmin(),
                 ] : null,
             ],
             'settings' => [

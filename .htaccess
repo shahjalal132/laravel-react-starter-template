@@ -1,35 +1,27 @@
+# Fallback for hosts where the document root cannot point at /public.
+# The safest setup is to set the document root to the "public" folder and
+# not rely on this file at all.
+
 <IfModule mod_rewrite.c>
-# That was ONLY to protect you from 500 errors
-# if your server did not have mod_rewrite enabled
+    RewriteEngine On
+    # RewriteBase /
 
-RewriteEngine On
-# RewriteBase /
-# NOT needed unless you're using mod_alias to redirect
-
-RewriteCond %{REQUEST_URI} !/public
-RewriteRule ^(.*)$ public/$1 [L]
-# Direct all requests to /public folder
-
+    # Requests that already target public/ are served from there (Apache
+    # then applies public/.htaccess). Everything else is sent into public/,
+    # so nothing in the project root (.env, .git, storage, vendor, database,
+    # composer files) can be fetched directly.
+    RewriteRule ^public/ - [L]
+    RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
 
-
-<Files .env>
-  Order allow,deny
-  Deny from all
-</Files>
-
-<Files composer.json>
-  Order allow,deny
-  Deny from all
-</Files>
-
-#<IfModule php7_module>
-#php_flag display_errors Off
-#php_value upload_max_filesize 1000000000000000000000M
-#php_value post_max_size 1000000000000000000000M
-#php_value max_execution_time 9000000000000000000000
-#php_value max_input_time 9000000000000000000000
-#php_value memory_limit 9000000000000000000000M
-#php_value max_file_uploads 500
-#php_value default_socket_timeout 9000000000000000000000
-#</IfModule>
+# Defence in depth if mod_rewrite is missing: refuse dotfiles and project
+# files that must never be served.
+<FilesMatch "^\.|^(composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|compose\.yaml|setup\.sh|vite\.config\.ts|tsconfig\.json)$|\.(sqlite|log|md|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

@@ -26,7 +26,7 @@ done
 if [[ "$mode" == sail ]]; then
     command -v docker >/dev/null 2>&1 || { echo 'Docker is required for Sail.' >&2; exit 1; }
 else
-    command -v npm >/dev/null 2>&1 || { echo 'Node.js and npm are required for native setup.' >&2; exit 1; }
+    command -v pnpm >/dev/null 2>&1 || { echo 'Node.js and pnpm are required for native setup (install pnpm with: corepack enable pnpm).' >&2; exit 1; }
 fi
 
 if [[ ! -f .env ]]; then
@@ -51,13 +51,13 @@ if [[ "$mode" == sail ]]; then
     fi
     "${sail[@]}" artisan migrate --force
     "${sail[@]}" artisan db:seed --force
-    "${sail[@]}" npm ci
-    "${sail[@]}" npm run typecheck
-    "${sail[@]}" npm run build
+    "${sail[@]}" pnpm install --frozen-lockfile
+    "${sail[@]}" pnpm run typecheck
+    "${sail[@]}" pnpm run build
     app_port="$(docker compose port laravel.test 80 | awk -F: '{print $NF}')"
     mailpit_port="$(docker compose port mailpit 8025 | awk -F: '{print $NF}')"
     printf '\nSail ready: http://localhost:%s (Mailpit: http://localhost:%s)\n' "$app_port" "$mailpit_port"
-    echo 'Start Vite hot reload with: ./vendor/bin/sail npm run dev'
+    echo 'Start Vite hot reload with: ./vendor/bin/sail pnpm run dev'
 else
     if ! grep -Eq '^APP_KEY=.+$' .env; then
         php artisan key:generate --force
@@ -67,8 +67,8 @@ else
     fi
     php artisan migrate --force
     php artisan db:seed --force
-    npm ci
-    npm run typecheck
-    npm run build
+    pnpm install --frozen-lockfile
+    pnpm run typecheck
+    pnpm run build
     echo 'Native setup ready. Start the application with: composer dev'
 fi
