@@ -2,16 +2,19 @@ import '../css/app.css';
 import './bootstrap';
 import './i18n'; // Initialize i18n
 
-import { createInertiaApp } from '@inertiajs/react';
+import { createInertiaApp, router } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
 import { ThemeProvider } from './Contexts/ThemeContext';
 import type { ComponentType } from 'react';
+import starterContent from './starterContent';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+// The saved "App name" setting wins; starter-content.json is the default.
+let appName = starterContent.app.name;
+const appNameFrom = (props: any): string => props?.settings?.general?.app_name || starterContent.app.name;
 const pages = import.meta.glob<{ default: ComponentType<any> }>('./Pages/**/*.tsx');
 
 createInertiaApp({
-    title: (title) => `${title} - ${appName}`,
+    title: (title) => (title ? `${title} - ${appName}` : appName),
     resolve: async (name) => {
         const load = pages[`./Pages/${name}.tsx`];
         if (!load) throw new Error(`Page not found: ${name}`);
@@ -19,6 +22,10 @@ createInertiaApp({
     },
     setup({ el, App, props }) {
         if (!el) throw new Error('Inertia root element is missing');
+        appName = appNameFrom(props.initialPage.props);
+        router.on('navigate', (event) => {
+            appName = appNameFrom(event.detail.page.props);
+        });
         const root = createRoot(el);
 
         root.render(

@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\StarterContent;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -42,8 +43,8 @@ class HandleInertiaRequests extends Middleware
                 ] : null,
             ],
             'settings' => [
-                'general' => \App\Models\Setting::getGroup('general'),
-                'seo' => \App\Models\Setting::getGroup('seo'),
+                'general' => StarterContent::settingsGroup('general'),
+                'seo' => StarterContent::settingsGroup('seo'),
             ],
             'locale' => [
                 'current' => app()->getLocale(),

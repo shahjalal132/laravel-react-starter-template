@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SettingsUpdateRequest;
 use App\Models\Setting;
+use App\Support\StarterContent;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -23,7 +24,7 @@ class SettingsController extends Controller
         $settings = [];
 
         foreach ($groups as $group) {
-            $values = Setting::getGroup($group)->toArray();
+            $values = StarterContent::settingsGroup($group);
 
             // Never send stored credentials to the browser. The form only
             // learns whether a value is saved; a blank field keeps it.

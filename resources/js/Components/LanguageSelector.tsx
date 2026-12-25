@@ -3,6 +3,7 @@ import { router, usePage } from '@inertiajs/react';
 import { Check, Languages, Loader2 } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { toast } from 'react-hot-toast';
+import starterContent from '@/starterContent';
 
 export default function LanguageSelector() {
     const { i18n } = useTranslation();
@@ -52,8 +53,8 @@ export default function LanguageSelector() {
         const payload = {
             group: 'general',
             language: langCode,
-            app_name: generalSettings.app_name || 'Expense Tracker',
-            app_email: generalSettings.app_email || 'admin@example.com',
+            app_name: generalSettings.app_name || starterContent.app.name,
+            app_email: generalSettings.app_email || starterContent.app.email,
             app_phone: generalSettings.app_phone || '',
             app_address: generalSettings.app_address || '',
         };

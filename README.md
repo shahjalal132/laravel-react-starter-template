@@ -10,6 +10,16 @@ Laravel 13, Inertia 3, React 19, TypeScript, Vite 8, and Tailwind CSS. Developme
 
 The Sail web container checks for PHP 8.5.12 or newer before starting Laravel. This is the patched 8.5 release in the [October 2026 PHP security advisory](https://www.php.net/archive/2026.php#2026-10-21-5). Check the actual container version with `./vendor/bin/sail php -v` after startup.
 
+## Branding and starter content
+
+`starter-content.json` at the project root holds the template's default branding and public copy in one place:
+
+- `app`: name, email, phone and address (used for the page title, the admin sidebar and settings defaults)
+- `seo`: default meta title, description and keywords
+- `welcome`: the welcome-page label, headline, tagline and button text, per language (`en`, `bn`)
+
+Edit this file to rebrand a new project, then rebuild the frontend (`pnpm run build`, or keep `pnpm run dev` running). Values saved later in **Admin > Settings** (General and SEO) override the `app` and `seo` defaults; clear a field there to fall back to the file again. To add a language, add a block under `welcome` with the same keys.
+
 ## Package manager
 
 The frontend uses **pnpm 11** (`pnpm-lock.yaml`); there is no `package-lock.json`. Enable it once with `corepack enable pnpm`, then use `pnpm install`, `pnpm run dev`, `pnpm add <pkg>` and `pnpm exec <bin>` in place of the npm equivalents. The Sail image already includes pnpm, so `./vendor/bin/sail pnpm ...` works as well.

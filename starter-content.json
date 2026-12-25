@@ -1,0 +1,42 @@
+{
+    "$comment": "Default branding and public copy for this starter template. Edit this one file to rebrand a new project. Values saved later in Admin > Settings (General, SEO) override the matching app and seo values here.",
+    "app": {
+        "name": "Starter Kit",
+        "email": "hello@example.com",
+        "phone": "",
+        "address": ""
+    },
+    "seo": {
+        "meta_title": "Starter Kit",
+        "meta_description": "A Laravel, React and TypeScript starter with authentication, roles, permissions and settings built in.",
+        "meta_keywords": "laravel, react, inertia, typescript, tailwind, starter"
+    },
+    "welcome": {
+        "en": {
+            "label": "Laravel · React · TypeScript",
+            "title": {
+                "line1": "Build Your Next App",
+                "line2": "Faster"
+            },
+            "tagline": "Authentication, roles, permissions and settings are ready, so you can focus on your product.",
+            "buttons": {
+                "dashboard": "Go to Dashboard",
+                "login": "Login",
+                "register": "Register"
+            }
+        },
+        "bn": {
+            "label": "লারাভেল · রিয়্যাক্ট · টাইপস্ক্রিপ্ট",
+            "title": {
+                "line1": "আপনার পরবর্তী অ্যাপ তৈরি করুন",
+                "line2": "আরও দ্রুত"
+            },
+            "tagline": "অথেনটিকেশন, রোল, পারমিশন ও সেটিংস প্রস্তুত, তাই আপনি আপনার প্রোডাক্টে মনোযোগ দিতে পারেন।",
+            "buttons": {
+                "dashboard": "ড্যাশবোর্ডে যান",
+                "login": "লগইন",
+                "register": "নিবন্ধন"
+            }
+        }
+    }
+}

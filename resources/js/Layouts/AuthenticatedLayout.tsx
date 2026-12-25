@@ -1,4 +1,5 @@
 import { Link, usePage, Head } from '@inertiajs/react';
+import starterContent from '@/starterContent';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -235,7 +236,7 @@ export default function AuthenticatedLayout({ header, children }: any) {
         setSearchResults(results);
     };
 
-    const appName = settings?.general?.app_name || 'Jalal';
+    const appName = settings?.general?.app_name || starterContent.app.name;
     const appLogo = settings?.general?.logo;
     const metaTitle = settings?.seo?.meta_title;
 
